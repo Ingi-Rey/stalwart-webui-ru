@@ -18,6 +18,7 @@ import { useUIStore } from '@/stores/uiStore';
 import type { Layout } from '@/types/schema';
 import { activeViewName, layoutNavNodes, navNodeKey, someLink, viewPath, type NavNode } from './navTree';
 import { SIDEBAR_ID, SidebarNavContext, useSidebarNav } from './sidebarContext';
+import { trSchema } from '@/i18n/schema';
 import { useLayoutNavigation } from './useLayoutNavigation';
 
 const itemClass =
@@ -137,7 +138,7 @@ function SectionSwitcher({ layouts, activeSection }: { layouts: Layout[]; active
                 type="button"
                 variant="ghost"
                 size="icon"
-                aria-label={target.name}
+                aria-label={trSchema(target.name)}
                 aria-pressed={isActive}
                 onClick={() => {
                   setActiveSection(target.name);
@@ -152,7 +153,7 @@ function SectionSwitcher({ layouts, activeSection }: { layouts: Layout[]; active
                 <DynamicIcon name={target.icon} className="h-4 w-4" />
               </Button>
             </TooltipTrigger>
-            <TooltipContent side="top">{target.name}</TooltipContent>
+            <TooltipContent side="top">{trSchema(target.name)}</TooltipContent>
           </Tooltip>
         );
       })}
@@ -205,7 +206,7 @@ export function Sidebar() {
           {t('enterprise.featureHint', 'Enterprise feature')}
         </span>
         <div className="flex-1 overflow-y-auto py-2.5 [scrollbar-width:thin]">
-          <nav aria-label={layout.name} className="flex flex-col gap-0.5 px-2.5">
+          <nav aria-label={trSchema(layout.name)} className="flex flex-col gap-0.5 px-2.5">
             <SidebarNavContext value={nav}>
               <NavNodes nodes={nodes} depth={0} />
             </SidebarNavContext>

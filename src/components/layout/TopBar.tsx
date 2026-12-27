@@ -30,6 +30,7 @@ import { buildEndSessionUrl, getPostLogoutRedirectUri } from '@/services/auth/oa
 import { useEffect, useState } from 'react';
 import { useIsCommunity } from '@/hooks/usePermissions';
 import { SIDEBAR_ID } from './sidebarContext';
+import { trSchema } from '@/i18n/schema';
 import { useLayoutNavigation } from './useLayoutNavigation';
 
 const IS_MAC = /Mac|iPhone|iPad|iPod/.test(navigator.userAgent);
@@ -148,7 +149,7 @@ export function TopBar() {
                       }}
                     >
                       <DynamicIcon name={layout.icon} className="mr-2 h-4 w-4" />
-                      {layout.name}
+                      {trSchema(layout.name)}
                     </DropdownMenuItem>
                   ))}
                 </DropdownMenuGroup>
