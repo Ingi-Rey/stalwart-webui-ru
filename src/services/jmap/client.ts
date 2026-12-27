@@ -8,6 +8,7 @@ import { resolveObject } from '@/lib/schemaResolver';
 import { BOOKING_ACCOUNT_OBJECTS } from '@/features/booking/accountObjects';
 import { useSchemaStore } from '@/stores/schemaStore';
 import { managementAccountId, useAuthStore, type AuthState } from '@/stores/authStore';
+import { localizeSchema } from '@/i18n/schema';
 import type { Edition } from '@/stores/accountStore';
 import { apiFetchJson } from '@/services/api';
 import { JmapMethodError, JmapProtocolError } from '@/services/errors';
@@ -354,7 +355,7 @@ export function fetchSession(signal?: AbortSignal): Promise<JmapSession> {
 }
 
 export function fetchSchema(signal?: AbortSignal): Promise<Schema> {
-  return apiFetchJson<Schema>('/api/schema', { signal });
+  return apiFetchJson<Schema>('/api/schema', { signal }).then(localizeSchema);
 }
 
 export interface AccountInfoResponse {

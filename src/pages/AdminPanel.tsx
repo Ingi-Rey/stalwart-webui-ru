@@ -27,6 +27,7 @@ import {
 } from '@/lib/layout';
 import { useCanAccess, usePermissionCheckers } from '@/hooks/usePermissions';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
+import { trSchema } from '@/i18n/schema';
 import { friendlyName } from '@/hooks/useGlobalSearch';
 import { rememberLastVisited, sectionLandingLink } from '@/lib/lastVisited';
 import { parseAdminRoute } from '@/lib/adminRoute';
@@ -87,7 +88,7 @@ export default function AdminPanel() {
   const searchIndex = useSchemaStore((s) => s.searchIndex);
   const pageTitle = useMemo(() => {
     if (!section) return t('dashboard.title', 'Dashboard');
-    if (!viewName) return section;
+    if (!viewName) return trSchema(section);
     let label: string | undefined;
     // SPDX-SnippetBegin
     // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
@@ -109,7 +110,7 @@ export default function AdminPanel() {
     }
     const name = label ?? friendlyName(viewName);
     const title = id === 'new' ? t('form.createTitle', 'Create {{name}}', { name }) : name;
-    return `${title} · ${section}`;
+    return `${title} · ${trSchema(section)}`;
   }, [section, viewName, id, searchIndex, schema, t]);
 
   useDocumentTitle(pageTitle);
