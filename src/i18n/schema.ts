@@ -5,8 +5,10 @@
  *
  * Russian schema localization (fork addition).
  * Translates display-only strings coming from the server registry schema
- * (/api/schema) using src/i18n/schema.ru.json. Identifiers (viewName, type,
- * layout.name, field names) are never modified.
+ * (/api/schema) using src/i18n/schema.ru.json. Only values of known display
+ * keys are translated; every other string (field names, type/enum/variant
+ * identifiers, formats, icons, viewName/objectName/schemaName) is left as is,
+ * because the WebUI matches fields and variants by those identifiers.
  */
 
 import schemaRu from './schema.ru.json';
@@ -26,17 +28,19 @@ const DISPLAY_KEYS = new Set([
   'pluralName',
   'tooltip',
   'message',
+  'keyLabel',
+  'valueLabel',
 ]);
 
 export function trSchema(text: string | null | undefined): string {
   if (!text) return text ?? '';
-  return DICT[text] ?? text;
+  return Object.prototype.hasOwnProperty.call(DICT, text) ? DICT[text] : text;
 }
 
 function localizeValue(value: unknown): unknown {
-  if (typeof value === 'string') return trSchema(value);
   if (Array.isArray(value)) return value.map(localizeValue);
   if (value && typeof value === 'object') return localizeObject(value as Record<string, unknown>);
+  // Plain strings reached here are identifiers (field names, types, enums) — never translate.
   return value;
 }
 
@@ -73,9 +77,6 @@ function localizeLayoutItems(items: unknown): unknown {
     if (out.type === 'link' && typeof out.name === 'string') {
       out.name = trSchema(out.name);
     }
-    if (out.name !== undefined && out.type !== undefined && out.type !== 'link') {
-      out.name = typeof out.name === 'string' ? trSchema(out.name) : out.name;
-    }
     return out;
   });
 }
@@ -89,7 +90,11 @@ export function localizeSchema<T>(schema: T): T {
       out.layouts = value.map((layout) => {
         if (!layout || typeof layout !== 'object') return layout;
         const entry = layout as Record<string, unknown>;
-        return { ...entry, items: localizeLayoutItems(entry.items) };
+        return {
+          ...entry,
+          name: typeof entry.name === 'string' ? trSchema(entry.name) : entry.name,
+          items: localizeLayoutItems(entry.items),
+        };
       });
     } else if (key === 'enums' && value && typeof value === 'object') {
       const enums = value as Record<string, unknown>;

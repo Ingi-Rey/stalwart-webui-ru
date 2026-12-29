@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file. This project adheres to [Semantic Versioning](http://semver.org/).
 
+## [2.3.1-ru.2] - 2026-12-29
+
+### Fixed
+- Локализация схемы больше не переводит идентификаторы: имена полей, значения `@type`/вариантов (`File`, `Text`, `EnvironmentVariable`), типы полей, иконки, `viewName`/`objectName`/`schemaName`. Из-за прежней ошибки WebUI не находил поля по имени и скрывал их (например, «Username» в карточке пользователя и поля выбора источника сертификата/ключа), а выбор домена показывал идентификатор вместо имени.
+
 ## [2.3.1] - 2026-12-16
 
 ### Fixed
