@@ -37,35 +37,17 @@
 
 ### Вариант 1. Готовый архив из релиза (рекомендуется)
 
-1. Скачайте `webui.zip` из [последнего релиза](../../releases/latest).
-2. Укажите URL архива в настройках WebUI вашего Stalwart.
-
-   **Через админку:** `Settings → Web Applications` (объект `Application`) → поле **Resource URL**:
+1. В админке Stalwart откройте `Settings → Web Applications` (объект `Application`) и в поле **Resource URL** укажите ссылку на архив:
 
    ```
    https://github.com/Ingi-Rey/stalwart-webui-ru/releases/latest/download/webui.zip
    ```
 
-   **Через JMAP API** (подставьте свой логин/пароль и ID объекта `Application`, его видно в админке или через `x:Application/get`):
+   Для фиксированной версии — ссылку конкретного тега: `.../releases/download/v2.3.1-ru.2/webui.zip`.
+2. Перезапустите Stalwart (`docker restart stalwart`) — при старте он скачает и распакует архив. Серверу нужен доступ в интернет к `github.com`.
+3. Обновите страницу с Ctrl+F5.
 
-   ```bash
-   curl -u admin@example.com:ПАРОЛЬ https://mail.example.com/jmap/ \
-     -H 'Content-Type: application/json' -d '{
-       "using": ["urn:ietf:params:jmap:core", "urn:stalwart:jmap"],
-       "methodCalls": [["x:Application/set", {
-         "accountId": "d333333",
-         "update": { "ИД_ОБЪЕКТА": {
-           "resourceUrl": "https://github.com/Ingi-Rey/stalwart-webui-ru/releases/latest/download/webui.zip",
-           "autoUpdateInterval": 315360000000
-         } }
-       }, "0"]]
-     }'
-   ```
-
-3. Перезапустите Stalwart (`docker restart stalwart`) — при старте он скачает и распакует архив. У сервера должен быть доступ в интернет к `github.com`.
-4. Войдите в админку, проверьте `Account → Locale → Russian (Russia)` и перезагрузите страницу (Ctrl+F5).
-
-> `autoUpdateInterval` — интервал автообновления кэша WebUI в миллисекундах (по умолчанию 90 дней). URL с `latest` автоматически подтянет новый релиз форка; чтобы зафиксировать версию, укажите URL конкретного тега: `.../releases/download/v2.3.1-ru.2/webui.zip`.
+> `autoUpdateInterval` — интервал автообновления кэша WebUI (по умолчанию 90 дней). URL с `latest` сам подтянет новый релиз форка.
 
 ### Вариант 2. Сборка из исходников
 
